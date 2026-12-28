@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Window_Devices" xml:space="preserve">
+    <value>Devices</value>
+  </data>
+  <data name="Connection_Usb" xml:space="preserve">
+    <value>USB</value>
+  </data>
+  <data name="Connection_WiFi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="Connection_Emulator" xml:space="preserve">
+    <value>Emulator</value>
+  </data>
+  <data name="Device_Details" xml:space="preserve">
+    <value>Android {0} · {1}</value>
+  </data>
+  <data name="Status_Online" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="Status_Offline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="Status_Unauthorized" xml:space="preserve">
+    <value>Unauthorized</value>
+  </data>
+  <data name="Status_Starting" xml:space="preserve">
+    <value>Starting</value>
+  </data>
+  <data name="Status_Stopped" xml:space="preserve">
+    <value>Stopped</value>
+  </data>
+  <data name="Hint_Unauthorized" xml:space="preserve">
+    <value>Unlock the phone and accept the USB debugging prompt.</value>
+  </data>
+  <data name="Notice_NoAndroidProject" xml:space="preserve">
+    <value>Open a solution with a .NET for Android project, or a .NET MAUI project that targets Android, to see your devices.</value>
+  </data>
+  <data name="Notice_AdbNotFound" xml:space="preserve">
+    <value>Android platform tools weren’t found. Choose the SDK folder in Tools &gt; Options &gt; Android Device Explorer.</value>
+  </data>
+  <data name="Notice_AdbUnavailable" xml:space="preserve">
+    <value>The connection to adb was lost. Trying again.</value>
+  </data>
+  <data name="Notice_Searching" xml:space="preserve">
+    <value>Looking for devices…</value>
+  </data>
+  <data name="Notice_NoDevices" xml:space="preserve">
+    <value>No device is connected. Connect a phone by USB with USB debugging enabled.</value>
+  </data>
+  <data name="Options_Category" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Options_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Options_LanguageDescription" xml:space="preserve">
+    <value>Language of the Android Device Explorer window. Applies after Visual Studio restarts.</value>
+  </data>
+  <data name="Options_LanguageDefault" xml:space="preserve">
+    <value>Same as Visual Studio</value>
+  </data>
+  <data name="Options_SdkFolder" xml:space="preserve">
+    <value>Android SDK folder</value>
+  </data>
+  <data name="Options_SdkFolderDescription" xml:space="preserve">
+    <value>Leave empty to find the SDK automatically.</value>
+  </data>
+</root>

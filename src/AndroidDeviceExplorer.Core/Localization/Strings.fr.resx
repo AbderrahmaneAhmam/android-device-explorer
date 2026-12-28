@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Window_Devices" xml:space="preserve">
+    <value>Appareils</value>
+  </data>
+  <data name="Connection_Usb" xml:space="preserve">
+    <value>USB</value>
+  </data>
+  <data name="Connection_WiFi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="Connection_Emulator" xml:space="preserve">
+    <value>Émulateur</value>
+  </data>
+  <data name="Device_Details" xml:space="preserve">
+    <value>Android {0} · {1}</value>
+  </data>
+  <data name="Status_Online" xml:space="preserve">
+    <value>En ligne</value>
+  </data>
+  <data name="Status_Offline" xml:space="preserve">
+    <value>Hors ligne</value>
+  </data>
+  <data name="Status_Unauthorized" xml:space="preserve">
+    <value>Non autorisé</value>
+  </data>
+  <data name="Status_Starting" xml:space="preserve">
+    <value>Démarrage</value>
+  </data>
+  <data name="Status_Stopped" xml:space="preserve">
+    <value>Arrêté</value>
+  </data>
+  <data name="Hint_Unauthorized" xml:space="preserve">
+    <value>Déverrouillez le téléphone et acceptez la demande de débogage USB.</value>
+  </data>
+  <data name="Notice_NoAndroidProject" xml:space="preserve">
+    <value>Ouvrez une solution contenant un projet .NET pour Android, ou un projet .NET MAUI ciblant Android, pour voir vos appareils.</value>
+  </data>
+  <data name="Notice_AdbNotFound" xml:space="preserve">
+    <value>Les outils de plateforme Android sont introuvables. Choisissez le dossier du SDK dans Outils &gt; Options &gt; Android Device Explorer.</value>
+  </data>
+  <data name="Notice_AdbUnavailable" xml:space="preserve">
+    <value>La connexion à adb a été perdue. Nouvelle tentative en cours.</value>
+  </data>
+  <data name="Notice_Searching" xml:space="preserve">
+    <value>Recherche des appareils…</value>
+  </data>
+  <data name="Notice_NoDevices" xml:space="preserve">
+    <value>Aucun appareil n’est connecté. Connectez un téléphone en USB avec le débogage USB activé.</value>
+  </data>
+  <data name="Options_Category" xml:space="preserve">
+    <value>Général</value>
+  </data>
+  <data name="Options_Language" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+  <data name="Options_LanguageDescription" xml:space="preserve">
+    <value>Langue de la fenêtre Android Device Explorer. Prend effet après le redémarrage de Visual Studio.</value>
+  </data>
+  <data name="Options_LanguageDefault" xml:space="preserve">
+    <value>Identique à Visual Studio</value>
+  </data>
+  <data name="Options_SdkFolder" xml:space="preserve">
+    <value>Dossier du SDK Android</value>
+  </data>
+  <data name="Options_SdkFolderDescription" xml:space="preserve">
+    <value>Laissez vide pour détecter le SDK automatiquement.</value>
+  </data>
+</root>

@@ -1,0 +1,158 @@
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using AndroidDeviceExplorer.Core.Adb;
+using AndroidDeviceExplorer.Core.Devices;
+
+namespace AndroidDeviceExplorer.Core.Tests;
+
+public class DeviceServiceTests
+{
+    private readonly FakeAdb _adb = new();
+    private readonly FakeProcesses _processes = new();
+    private readonly BlockingCollection<IReadOnlyList<AndroidDevice>> _lists = new();
+    private readonly BlockingCollection<AdbError?> _errors = new();
+
+    [Fact]
+    public void Shows_phone_details_and_stopped_emulators()
+    {
+        _adb.Devices = new[] { new AdbDevice("1.2.3.4:5", "device"), new AdbDevice("usb1", "unauthorized") };
+        _adb.Shell = _ => "Xiaomi\nM2103K19G\n11\n1\n\n\n";
+        using var service = Create();
+
+        service.Start();
+
+        var list = WaitFor(l => l.Count == 4 && l[0].AndroidVersion is not null);
+        Assert.Equal(("Xiaomi M2103K19G", "11", DeviceConnection.WiFi, DeviceStatus.Online),
+            (list[0].Name, list[0].AndroidVersion, list[0].Connection, list[0].Status));
+        Assert.Equal((DeviceConnection.Usb, DeviceStatus.Unauthorized), (list[1].Connection, list[1].Status));
+        Assert.Equal(new[] { "avd:Phone_35", "avd:Pixel_36" }, list.Skip(2).Select(d => d.Id));
+        Assert.All(list.Skip(2), d => Assert.Equal(DeviceStatus.Stopped, d.Status));
+    }
+
+    [Fact]
+    public void Emulator_is_starting_until_android_has_booted()
+    {
+        var booted = false;
+        _adb.Devices = new[] { new AdbDevice("emulator-5554", "device") };
+        _adb.Shell = _ => $"Google\nsdk\n15\n{(booted ? "1" : string.Empty)}\nPhone_35\n\n";
+        using var service = Create();
+
+        service.Start();
+
+        var starting = WaitFor(l => l.Any(d => d.Name == "Phone 35" && d.Id == "emulator-5554"));
+        Assert.Equal(DeviceStatus.Starting, starting[0].Status);
+        booted = true;
+        var online = WaitFor(l => l[0].Status == DeviceStatus.Online && l.Count == 2);
+        Assert.Equal(new[] { "emulator-5554", "avd:Pixel_36" }, online.Select(d => d.Id));
+    }
+
+    [Fact]
+    public void Starts_the_server_only_when_none_is_running()
+    {
+        _adb.IsRunning = false;
+        using var service = Create();
+        service.Start();
+        WaitFor(l => l.Count == 2);
+        Assert.Contains(@"C:\sdk\platform-tools\adb.exe start-server", _processes.Commands);
+
+        var others = new FakeProcesses();
+        using var second = new DeviceService(new FakeAdb(), Sdk(true), others, _ => { });
+        using var listed = new ManualResetEventSlim();
+        second.DevicesChanged += l =>
+        {
+            if (l.Count == 2)
+            {
+                listed.Set();
+            }
+        };
+        second.Start();
+        Assert.True(listed.Wait(TimeSpan.FromSeconds(10)));
+        Assert.DoesNotContain(others.Commands, c => c.Contains("start-server"));
+    }
+
+    [Fact]
+    public void Reports_a_missing_sdk()
+    {
+        _adb.IsRunning = false;
+        using var service = Create(hasSdk: false);
+
+        service.Start();
+
+        Assert.True(_errors.TryTake(out var error, TimeSpan.FromSeconds(10)));
+        Assert.Equal(AdbError.AdbNotFound, error);
+    }
+
+    [Fact]
+    public async Task Stop_ends_tracking_and_start_resumes_it()
+    {
+        _adb.Devices = new[] { new AdbDevice("usb1", "device") };
+        _adb.Shell = _ => "a\nb\n11\n1\n\n\n";
+        using var service = Create();
+        service.Start();
+        WaitFor(l => l.Count == 3 && l[0].AndroidVersion is not null);
+
+        service.Stop();
+        while (_lists.TryTake(out _))
+        {
+        }
+
+        await Task.Delay(200);
+        Assert.Empty(_lists);
+
+        service.Start();
+        WaitFor(l => l.Count == 3 && l[0].AndroidVersion is not null);
+    }
+
+    private DeviceService Create(bool hasSdk = true)
+    {
+        var service = new DeviceService(_adb, Sdk(hasSdk), _processes, _ => { }, TimeSpan.FromMilliseconds(20));
+        service.DevicesChanged += _lists.Add;
+        service.ErrorChanged += _errors.Add;
+        return service;
+    }
+
+    private static AndroidSdk Sdk(bool exists) => new(() => new[] { @"C:\sdk" }, _ => exists);
+
+    private IReadOnlyList<AndroidDevice> WaitFor(Func<IReadOnlyList<AndroidDevice>, bool> condition)
+    {
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+        return _lists.GetConsumingEnumerable(timeout.Token).First(condition);
+    }
+
+    private sealed class FakeAdb : IAdbClient
+    {
+        public bool IsRunning { get; set; } = true;
+
+        public IReadOnlyList<AdbDevice> Devices { get; set; } = Array.Empty<AdbDevice>();
+
+        public Func<string, string> Shell { get; set; } = _ => string.Empty;
+
+        public Task<bool> IsServerRunningAsync(CancellationToken cancellationToken) => Task.FromResult(IsRunning);
+
+        public Task TrackDevicesAsync(
+            Action<IReadOnlyList<AdbDevice>> onChanged, CancellationToken cancellationToken)
+        {
+            onChanged(Devices);
+            return Task.Delay(Timeout.Infinite, cancellationToken);
+        }
+
+        public Task<ShellResult> ShellAsync(string serial, string command, CancellationToken cancellationToken) =>
+            Task.FromResult(new ShellResult(Shell(serial), string.Empty, 0));
+    }
+
+    private sealed class FakeProcesses : IProcessRunner
+    {
+        public ConcurrentQueue<string> Commands { get; } = new();
+
+        public Task<string> RunAsync(string fileName, string arguments, CancellationToken cancellationToken)
+        {
+            Commands.Enqueue($"{fileName} {arguments}");
+            return Task.FromResult(
+                arguments == "-list-avds" ? "INFO    | Storing crashdata\r\nPhone_35\r\nPixel_36\r\n" : string.Empty);
+        }
+    }
+}
