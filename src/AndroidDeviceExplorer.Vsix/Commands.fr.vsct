@@ -12,7 +12,7 @@
         <CommandFlag>DefaultInvisible</CommandFlag>
         <CommandFlag>DynamicVisibility</CommandFlag>
         <Strings>
-          <ButtonText>Explorateur d’appareils Android</ButtonText>
+          <ButtonText>Explorateur d’appareils pour Android</ButtonText>
           <CanonicalName>AndroidDeviceExplorer</CanonicalName>
           <LocCanonicalName>AndroidDeviceExplorer</LocCanonicalName>
         </Strings>

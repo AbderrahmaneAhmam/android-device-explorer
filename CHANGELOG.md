@@ -4,6 +4,10 @@ Notable changes to this project. Versions follow [Semantic Versioning](https://s
 
 ## Unreleased
 
+## 0.1.0 - 2026-12-28
+
+First public version.
+
 ### Added
 
 - Live list of Android phones and emulators

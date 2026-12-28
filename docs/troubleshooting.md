@@ -1,6 +1,6 @@
 # Troubleshooting
 
-The log is in **View > Output**: choose **Android Device Explorer** in the list. Remove private data before sharing it.
+The log is in **View > Output**: choose **Device Explorer for Android** in the list. Remove private data before sharing it.
 
 ## The button is missing
 
@@ -12,7 +12,7 @@ The log is in **View > Output**: choose **Android Device Explorer** in the list.
 ## Android platform tools weren't found
 
 Install **Android SDK Platform Tools** from **Tools > Android > Android SDK Manager**, or set the SDK folder in
-**Tools > Options > Android Device Explorer**.
+**Tools > Options > Device Explorer for Android**.
 
 ## A phone isn't in the list
 

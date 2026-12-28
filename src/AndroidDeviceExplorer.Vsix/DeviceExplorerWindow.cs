@@ -8,7 +8,7 @@ namespace AndroidDeviceExplorer.Vsix;
 [Guid(PackageIds.DeviceExplorerWindow)]
 public sealed class DeviceExplorerWindow : ToolWindowPane
 {
-    public const string Title = "Android Device Explorer";
+    public const string Title = "Device Explorer for Android";
 
     /// <param name="viewModel">Supplied by <see cref="AndroidDeviceExplorerPackage"/>.</param>
     public DeviceExplorerWindow(DeviceListViewModel viewModel)

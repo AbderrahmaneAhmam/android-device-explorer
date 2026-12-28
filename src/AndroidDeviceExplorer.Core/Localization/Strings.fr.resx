@@ -49,7 +49,7 @@
     <value>Ouvrez une solution contenant un projet .NET pour Android, ou un projet .NET MAUI ciblant Android, pour voir vos appareils.</value>
   </data>
   <data name="Notice_AdbNotFound" xml:space="preserve">
-    <value>Les outils de plateforme Android sont introuvables. Choisissez le dossier du SDK dans Outils &gt; Options &gt; Android Device Explorer.</value>
+    <value>Les outils de plateforme Android sont introuvables. Choisissez le dossier du SDK dans Outils &gt; Options &gt; Device Explorer for Android.</value>
   </data>
   <data name="Notice_AdbUnavailable" xml:space="preserve">
     <value>La connexion à adb a été perdue. Nouvelle tentative en cours.</value>
@@ -67,7 +67,7 @@
     <value>Langue</value>
   </data>
   <data name="Options_LanguageDescription" xml:space="preserve">
-    <value>Langue de la fenêtre Android Device Explorer. Prend effet après le redémarrage de Visual Studio.</value>
+    <value>Langue de la fenêtre Device Explorer for Android. Prend effet après le redémarrage de Visual Studio.</value>
   </data>
   <data name="Options_LanguageDefault" xml:space="preserve">
     <value>Identique à Visual Studio</value>
@@ -169,7 +169,7 @@
     <value>Ce nom ne peut pas être utilisé. Choisissez un nom sans « / ».</value>
   </data>
   <data name="Error_Other" xml:space="preserve">
-    <value>L’opération a échoué. Consultez les détails dans la fenêtre Sortie, sous Android Device Explorer.</value>
+    <value>L’opération a échoué. Consultez les détails dans la fenêtre Sortie, sous Device Explorer for Android.</value>
   </data>
   <data name="Conflict_Title" xml:space="preserve">
     <value>Le fichier existe déjà</value>

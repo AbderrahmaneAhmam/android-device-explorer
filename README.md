@@ -1,4 +1,6 @@
-# Android Device Explorer for Visual Studio
+# Device Explorer for Android
+
+A Visual Studio extension.
 
 [![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.txt)
