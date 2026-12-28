@@ -26,7 +26,9 @@ The extension appears only when the solution has a .NET for Android project, or 
 
 ## Install
 
-Download `AndroidDeviceExplorer.vsix` from the [latest release](../../releases/latest), close Visual Studio and open the file.
+In Visual Studio, open **Extensions > Manage Extensions**, search for **Device Explorer for Android** and install it.
+You can also get it from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=AHMAM.AndroidDeviceExplorer),
+or download the `.vsix` file from the [latest release](../../releases/latest).
 
 Then open a MAUI or Android solution and select the phone button on the Android toolbar, next to Device Log.
 The [user guide](docs/user-guide.md) explains the rest.
