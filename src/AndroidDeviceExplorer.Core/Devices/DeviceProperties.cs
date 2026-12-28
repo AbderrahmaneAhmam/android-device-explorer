@@ -9,14 +9,16 @@ internal sealed class DeviceProperties
     // One property per line, in the order Parse reads them. The emulator name moved in newer images.
     public const string Command =
         "getprop ro.product.manufacturer; getprop ro.product.model; getprop ro.build.version.release; "
-        + "getprop sys.boot_completed; getprop ro.boot.qemu.avd_name; getprop ro.kernel.qemu.avd_name";
+        + "getprop sys.boot_completed; getprop ro.boot.qemu.avd_name; getprop ro.kernel.qemu.avd_name; "
+        + "getprop ro.serialno";
 
-    private DeviceProperties(string name, string? androidVersion, bool isBooted, string? emulatorName)
+    private DeviceProperties(string name, string? androidVersion, bool isBooted, string? emulatorName, string? hardwareSerial)
     {
         Name = name;
         AndroidVersion = androidVersion;
         IsBooted = isBooted;
         EmulatorName = emulatorName;
+        HardwareSerial = hardwareSerial;
     }
 
     public string Name { get; }
@@ -26,6 +28,9 @@ internal sealed class DeviceProperties
     public bool IsBooted { get; }
 
     public string? EmulatorName { get; }
+
+    /// <summary>The same for every connection to one phone, unlike the adb serial.</summary>
+    public string? HardwareSerial { get; }
 
     public static DeviceProperties Parse(string output)
     {
@@ -37,6 +42,6 @@ internal sealed class DeviceProperties
         var name = maker is null || model.StartsWith(maker, StringComparison.OrdinalIgnoreCase)
             ? model
             : $"{maker} {model}".Trim();
-        return new DeviceProperties(name, Line(2), Line(3) == "1", Line(4) ?? Line(5));
+        return new DeviceProperties(name, Line(2), Line(3) == "1", Line(4) ?? Line(5), Line(6));
     }
 }

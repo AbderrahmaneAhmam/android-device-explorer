@@ -70,6 +70,28 @@ public class DeviceServiceTests
     }
 
     [Fact]
+    public void Phone_with_two_wifi_connections_is_listed_once()
+    {
+        const string ByAddress = "10.0.0.5:5000";
+        const string ByAdb = "adb-XYZ._adb-tls-connect._tcp";
+        _adb.Shell = serial => "a\nb\n11\n1\n\n\n" + (serial == "10.0.0.6:1" ? "OTHER" : "XYZ") + "\n";
+        _adb.Devices = new[] { new AdbDevice(ByAdb, "device") };
+        using var service = Create();
+        service.Start();
+        WaitFor(l => l.Count == 3 && l[0].AndroidVersion is not null);
+
+        // The second connection comes first in adb's list. USB and other phones stay.
+        _adb.Change(
+            new AdbDevice(ByAddress, "device"), new AdbDevice(ByAdb, "device"),
+            new AdbDevice("XYZ", "device"), new AdbDevice("10.0.0.6:1", "device"));
+        var list = WaitFor(l => l.Count == 5 && l.Take(3).All(d => d.AndroidVersion is not null));
+        Assert.Equal(new[] { ByAdb, "XYZ", "10.0.0.6:1" }, list.Take(3).Select(d => d.Id));
+
+        _adb.Change(new AdbDevice(ByAddress, "device"), new AdbDevice(ByAdb, "offline"));
+        WaitFor(l => l[0].Id == ByAddress && l[0].Status == DeviceStatus.Online);
+    }
+
+    [Fact]
     public void Reports_a_missing_sdk()
     {
         _adb.IsRunning = false;
@@ -127,17 +149,22 @@ public class DeviceServiceTests
 
     private sealed class FakeAdb : IAdbClient
     {
+        private Action<IReadOnlyList<AdbDevice>>? _onChanged;
+
         public bool IsRunning { get; set; } = true;
 
         public IReadOnlyList<AdbDevice> Devices { get; set; } = Array.Empty<AdbDevice>();
 
         public Func<string, string> Shell { get; set; } = _ => string.Empty;
 
+        public void Change(params AdbDevice[] devices) => _onChanged!(devices);
+
         public Task<bool> IsServerRunningAsync(CancellationToken cancellationToken) => Task.FromResult(IsRunning);
 
         public Task TrackDevicesAsync(
             Action<IReadOnlyList<AdbDevice>> onChanged, CancellationToken cancellationToken)
         {
+            _onChanged = onChanged;
             onChanged(Devices);
             return Task.Delay(Timeout.Infinite, cancellationToken);
         }

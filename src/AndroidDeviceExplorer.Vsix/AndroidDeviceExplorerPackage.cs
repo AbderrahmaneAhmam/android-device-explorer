@@ -25,7 +25,7 @@ namespace AndroidDeviceExplorer.Vsix;
 /// from the UI context rule below.
 /// </summary>
 [PackageRegistration(UseManagedResourcesOnly = true, AllowsBackgroundLoading = true)]
-[InstalledProductRegistration("#110", "#112", "0.1.1")]
+[InstalledProductRegistration("#110", "#112", "0.1.2")]
 [Guid(PackageIds.Package)]
 [ProvideMenuResource("Menus.ctmenu", 1)]
 [ProvideToolWindow(typeof(DeviceExplorerWindow), Style = VsDockStyle.Tabbed, Window = ToolWindowGuids.SolutionExplorer)]

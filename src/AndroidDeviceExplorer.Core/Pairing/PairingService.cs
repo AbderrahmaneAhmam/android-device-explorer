@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Threading;
@@ -94,12 +95,15 @@ public sealed class PairingService : IPairingService
     private readonly IAdbClient _adb;
     private readonly TimeSpan _pollInterval;
     private readonly TimeSpan _connectTimeout;
+    private readonly TimeSpan _ownConnectDelay;
 
-    public PairingService(IAdbClient adb, TimeSpan? pollInterval = null, TimeSpan? connectTimeout = null)
+    public PairingService(
+        IAdbClient adb, TimeSpan? pollInterval = null, TimeSpan? connectTimeout = null, TimeSpan? ownConnectDelay = null)
     {
         _adb = adb;
         _pollInterval = pollInterval ?? TimeSpan.FromSeconds(1);
         _connectTimeout = connectTimeout ?? TimeSpan.FromSeconds(12);
+        _ownConnectDelay = ownConnectDelay ?? TimeSpan.FromSeconds(4);
     }
 
     public async Task<IReadOnlyList<NetworkPhone>> SearchAsync(CancellationToken cancellationToken)
@@ -146,6 +150,7 @@ public sealed class PairingService : IPairingService
         var host = new NetworkPhone(string.Empty, address, true).Host;
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         timeout.CancelAfter(_connectTimeout);
+        Stopwatch? announced = null;
         try
         {
             while (true)
@@ -153,8 +158,12 @@ public sealed class PairingService : IPairingService
                 foreach (var phone in (await SearchAsync(timeout.Token).ConfigureAwait(false))
                     .Where(p => !p.IsPairing && p.Host == host))
                 {
-                    // adb often connects a phone it just paired by itself. A second connection would list it twice.
-                    if (phone.IsConnected || await ConnectAsync(phone.Address, timeout.Token).ConfigureAwait(false))
+                    // adb normally connects a phone it just paired by itself, which takes a moment.
+                    // Connecting too early would make a second connection to the same phone.
+                    announced ??= Stopwatch.StartNew();
+                    if (phone.IsConnected
+                        || (announced.Elapsed >= _ownConnectDelay
+                            && await ConnectAsync(phone.Address, timeout.Token).ConfigureAwait(false)))
                     {
                         return PairingResult.Connected;
                     }

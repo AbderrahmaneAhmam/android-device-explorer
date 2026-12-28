@@ -36,6 +36,7 @@ public sealed class DeviceService : IDeviceService, IDisposable
     private readonly object _lock = new();
     private readonly Dictionary<string, CancellationTokenSource> _loaders = new();
     private readonly Dictionary<string, DeviceProperties> _properties = new();
+    private readonly Dictionary<string, string> _shownConnections = new(); // hardware serial to adb serial
     private IReadOnlyList<AdbDevice> _connected = Array.Empty<AdbDevice>();
     private IReadOnlyList<string> _emulators = Array.Empty<string>();
     private CancellationTokenSource? _session;
@@ -80,6 +81,7 @@ public sealed class DeviceService : IDeviceService, IDisposable
             _session = null;
             _loaders.Clear(); // linked to the session, so already cancelled
             _properties.Clear();
+            _shownConnections.Clear();
             _connected = Array.Empty<AdbDevice>();
         }
     }
@@ -266,13 +268,35 @@ public sealed class DeviceService : IDeviceService, IDisposable
 
     private List<AndroidDevice> BuildList()
     {
-        var devices = _connected.Select(ToDevice).ToList();
+        var devices = _connected.Where(IsShown).Select(ToDevice).ToList();
         var running = new HashSet<string>(_properties.Values.Select(p => p.EmulatorName).OfType<string>());
         devices.AddRange(_emulators
             .Where(name => !running.Contains(name))
             .Select(name => new AndroidDevice(
                 "avd:" + name, ToDisplayName(name), null, DeviceConnection.Emulator, DeviceStatus.Stopped)));
         return devices;
+    }
+
+    /// <summary>
+    /// adb can hold two Wi-Fi connections to one phone: its own, and one made by address.
+    /// The first one read stays in the list while it is online, so the selection doesn't jump.
+    /// </summary>
+    private bool IsShown(AdbDevice device)
+    {
+        if (!device.IsNetwork || !device.IsOnline
+            || !_properties.TryGetValue(device.Serial, out var properties) || properties.HardwareSerial is not { } hardware)
+        {
+            return true;
+        }
+
+        if (_shownConnections.TryGetValue(hardware, out var shown)
+            && _connected.Any(other => other.Serial == shown && other.IsOnline))
+        {
+            return shown == device.Serial;
+        }
+
+        _shownConnections[hardware] = device.Serial;
+        return true;
     }
 
     private AndroidDevice ToDevice(AdbDevice device)

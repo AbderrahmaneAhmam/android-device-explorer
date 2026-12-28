@@ -21,7 +21,7 @@ public class PairingTests
     private readonly PairingService _service;
 
     public PairingTests() =>
-        _service = new PairingService(_adb, TimeSpan.FromMilliseconds(5), TimeSpan.FromMilliseconds(200));
+        _service = new PairingService(_adb, TimeSpan.FromMilliseconds(5), TimeSpan.FromMilliseconds(200), TimeSpan.Zero);
 
     [Fact]
     public void Codes_are_random_and_use_the_scanned_format()
@@ -72,6 +72,22 @@ public class PairingTests
             : "Successfully paired";
 
         Assert.Equal(PairingResult.Connected, await _service.PairAsync("10.0.0.5:4000", "123456", None));
+        Assert.DoesNotContain(_adb.Requests, r => r.StartsWith("host:connect:"));
+    }
+
+    [Fact]
+    public async Task Connection_that_adb_is_still_making_is_waited_for()
+    {
+        var service = new PairingService(_adb, TimeSpan.FromMilliseconds(5), TimeSpan.FromSeconds(10), TimeSpan.FromSeconds(10));
+        var checks = 0;
+        _adb.Query = request =>
+            request == "host:mdns:services" ? Connect
+            : request == "host:devices" ? "adb-XYZ._adb-tls-connect._tcp\t" + (++checks < 4 ? "offline\n" : "device\n")
+            : request.StartsWith("host:pair:") ? "Successfully paired"
+            : "connected to 10.0.0.5:5000";
+
+        Assert.Equal(PairingResult.Connected, await service.PairAsync("10.0.0.5:4000", "123456", None));
+        Assert.Equal(4, checks);
         Assert.DoesNotContain(_adb.Requests, r => r.StartsWith("host:connect:"));
     }
 
