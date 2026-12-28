@@ -57,21 +57,15 @@ public class DeviceServiceTests
         _adb.IsRunning = false;
         using var service = Create();
         service.Start();
-        WaitFor(l => l.Count == 2);
+        WaitForTracking(_errors);
         Assert.Contains(@"C:\sdk\platform-tools\adb.exe start-server", _processes.Commands);
 
         var others = new FakeProcesses();
         using var second = new DeviceService(new FakeAdb(), Sdk(true), others, _ => { });
-        using var listed = new ManualResetEventSlim();
-        second.DevicesChanged += l =>
-        {
-            if (l.Count == 2)
-            {
-                listed.Set();
-            }
-        };
+        using var errors = new BlockingCollection<AdbError?>();
+        second.ErrorChanged += errors.Add;
         second.Start();
-        Assert.True(listed.Wait(TimeSpan.FromSeconds(10)));
+        WaitForTracking(errors);
         Assert.DoesNotContain(others.Commands, c => c.Contains("start-server"));
     }
 
@@ -122,6 +116,13 @@ public class DeviceServiceTests
     {
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
         return _lists.GetConsumingEnumerable(timeout.Token).First(condition);
+    }
+
+    /// <summary>Tracking starts after the server check. The emulator list arrives independently, so it proves nothing.</summary>
+    private static void WaitForTracking(BlockingCollection<AdbError?> errors)
+    {
+        Assert.True(errors.TryTake(out var error, TimeSpan.FromSeconds(10)));
+        Assert.Null(error);
     }
 
     private sealed class FakeAdb : IAdbClient
