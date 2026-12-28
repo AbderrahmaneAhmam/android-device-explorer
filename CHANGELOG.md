@@ -1,0 +1,14 @@
+# Changelog
+
+Notable changes to this project. Versions follow [Semantic Versioning](https://semver.org).
+
+## Unreleased
+
+### Added
+
+- Live list of Android phones and emulators
+- File explorer for shared storage and the private files of Debug apps: browse, sort, filter, copy to the PC, add, rename, delete
+- Right-click menu on files and folders
+- Wi-Fi pairing by QR code or PIN, and network search
+- Button on Visual Studio's Android toolbar
+- English and French

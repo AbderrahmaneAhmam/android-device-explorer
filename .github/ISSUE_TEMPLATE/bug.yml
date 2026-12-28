@@ -1,0 +1,51 @@
+name: Bug report
+description: Something doesn't work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please remove private data first: pairing codes, IP addresses, serial numbers and file names you don't want to share.
+        For a security problem, don't open an issue. See the security policy.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a MAUI solution
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: extension
+    attributes:
+      label: Extension version
+      description: Extensions > Manage Extensions > Installed
+    validations:
+      required: true
+  - type: input
+    id: vs
+    attributes:
+      label: Visual Studio version
+      description: Help > About, for example 17.14.8 or 18.1.0
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      description: Phone or emulator, Android version, and USB or Wi-Fi
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: View > Output, then choose "Android Device Explorer"
+      render: text

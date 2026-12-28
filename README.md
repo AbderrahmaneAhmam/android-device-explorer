@@ -1,46 +1,51 @@
 # Android Device Explorer for Visual Studio
 
-A Visual Studio 2022 (17.14 or later) and 2026 extension that shows Android phones and emulators in a tool window.
-It is available only when the solution has a .NET for Android project, or a .NET MAUI project that targets Android.
+[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.txt)
 
-Status: 0.1 in progress. The device list works. Browsing, copying and adding files come next.
+See your Android phones and emulators in Visual Studio, and manage their files without leaving it.
+For .NET MAUI and .NET for Android developers, in Visual Studio 2022 (17.14 or later) and Visual Studio 2026.
 
-- [Functional spec](https://claude.ai/artifact/2YDF32e5srLRbkcYJnfDw8)
-- [Technical spec](https://claude.ai/artifact/KKNByeTP1YLyzNySUnyLVK)
+> **Early version.** Try rename, delete and add on files you can afford to lose.
 
-## Projects
+## Features
 
-| Project | Contents |
+| Feature | Status |
 | --- | --- |
-| `src/AndroidDeviceExplorer.Core` | adb client, device service, view models and texts. No Visual Studio dependency. |
-| `src/AndroidDeviceExplorer.Vsix` | Package, commands, options page and WPF window |
-| `tests/AndroidDeviceExplorer.Core.Tests` | Unit tests, with a fake adb server |
+| Live list of phones and emulators | Available |
+| Browse shared storage and the private files of Debug apps | Available |
+| Copy to the PC, add, rename and delete files | Available |
+| Wi-Fi pairing by QR code or PIN, and network search | Available |
+| English and French | Available |
+| Edit a device file and send it back | Planned |
+| Start and stop emulators | Planned |
 
-## Build and test
+The extension appears only when the solution has a .NET for Android project, or a .NET MAUI project that targets Android.
 
-The extension must be built with Visual Studio's MSBuild, not `dotnet build`. The "Visual Studio extension development"
-workload is needed only for F5 debugging.
+## Install
 
-```powershell
-dotnet test tests/AndroidDeviceExplorer.Core.Tests
+Download `AndroidDeviceExplorer.vsix` from the [latest release](../../releases/latest), close Visual Studio and open the file.
 
-# Produces src/AndroidDeviceExplorer.Vsix/bin/Release/AndroidDeviceExplorer.vsix
-$msbuild = "C:\Program Files\Microsoft Visual Studio\18\Professional\MSBuild\Current\Bin\MSBuild.exe"
-& $msbuild src/AndroidDeviceExplorer.Vsix -restore -p:Configuration=Release
+Then open a MAUI or Android solution and select the phone button on the Android toolbar, next to Device Log.
+The [user guide](docs/user-guide.md) explains the rest.
 
-# Installs into the experimental instance, separate from your normal Visual Studio
-& $msbuild src/AndroidDeviceExplorer.Vsix -p:Configuration=Release -p:DeployExtension=true
-& "C:\Program Files\Microsoft Visual Studio\18\Professional\Common7\IDE\devenv.exe" /rootsuffix Exp
-```
+## Documentation
 
-The command is in View > Other Windows > Android Device Explorer. If it is missing from a new experimental instance,
-close it and run `devenv /rootsuffix Exp /updateconfiguration` once.
+- [User guide](docs/user-guide.md): devices, files, pairing, settings
+- [Troubleshooting](docs/troubleshooting.md): common problems and where the log is
+- [Development guide](docs/development.md): build, test and debug
+- [Architecture](docs/architecture.md): how the code is organized, and why
+- [Adding a language](docs/adding-a-language.md)
+- [Releasing](docs/releasing.md): versions, GitHub releases and the Marketplace
+- [Changelog](CHANGELOG.md)
 
-## Add a language
+## Contribute
 
-For a language such as `de`:
+Bug reports, translations and code are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 
-1. Copy `Core/Localization/Strings.resx` to `Strings.de.resx` and translate it.
-2. In the Vsix project, copy and translate `Commands.en.vsct`, `VSPackage.en.resx` and `fr/Extension.vsixlangpack`,
-   and add them to the project file like the French ones.
-3. Add the language to `LanguageConverter` and to `LocalizationTests.Languages`, which checks that nothing is missing.
+## License
+
+[MIT](LICENSE.txt). Third-party software is listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+
+Android is a trademark of Google LLC. This project is not affiliated with or endorsed by Google.
