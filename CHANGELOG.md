@@ -4,6 +4,10 @@ Notable changes to this project. Versions follow [Semantic Versioning](https://s
 
 ## Unreleased
 
+## 0.1.1 - 2026-12-28
+
+First version on the Visual Studio Marketplace. The features are the same as in 0.1.0.
+
 ## 0.1.0 - 2026-12-28
 
 First public version.
