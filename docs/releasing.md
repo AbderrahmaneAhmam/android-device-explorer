@@ -59,4 +59,5 @@ The workflow stops if the tag and the version in the code differ.
 ## If something goes wrong
 
 - **Publishing failed:** fix the setup, then use **Re-run failed jobs**. The GitHub release is kept.
+- **The workflow itself needs a fix:** release a new version. A tag always runs the workflow it was created with.
 - **A released version has a bug:** release a higher version. Visual Studio offers an update only when the number increases.
