@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
 using AndroidDeviceExplorer.Core.Devices;
+using AndroidDeviceExplorer.Core.Files;
 using AndroidDeviceExplorer.Core.Localization;
 using AndroidDeviceExplorer.Core.Projects;
 
@@ -33,6 +34,7 @@ public class LocalizationTests
         var keys = Load(CultureInfo.InvariantCulture).Keys;
         Assert.All(Enum.GetNames(typeof(DeviceStatus)), name => Assert.Contains("Status_" + name, keys));
         Assert.All(Enum.GetNames(typeof(DeviceConnection)), name => Assert.Contains("Connection_" + name, keys));
+        Assert.All(Enum.GetNames(typeof(FileError)), name => Assert.Contains("Error_" + name, keys));
     }
 
     [Fact]

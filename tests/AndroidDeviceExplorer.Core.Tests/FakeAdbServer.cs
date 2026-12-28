@@ -30,6 +30,9 @@ internal sealed class FakeAdbServer : IDisposable
     /// <summary>Device lists to send, in order, to a tracking client.</summary>
     public IReadOnlyList<string> DeviceLists { get; set; } = Array.Empty<string>();
 
+    /// <summary>When set, shell commands read their input to the end before replying.</summary>
+    public MemoryStream? ShellInput { get; set; }
+
     public byte[] ShellReply { get; set; } = Array.Empty<byte>();
 
     public static byte[] Packet(byte id, byte[] data)
@@ -104,6 +107,18 @@ internal sealed class FakeAdbServer : IDisposable
                 else if (request.StartsWith("shell", StringComparison.Ordinal))
                 {
                     await WriteAsync(stream, "OKAY");
+                    while (ShellInput is not null)
+                    {
+                        var header = await ReadAsync(stream, 5);
+                        var data = await ReadAsync(stream, BitConverter.ToInt32(header, 1));
+                        if (header[0] == 4)
+                        {
+                            break; // end of input
+                        }
+
+                        ShellInput.Write(data, 0, data.Length);
+                    }
+
                     await stream.WriteAsync(ShellReply, 0, ShellReply.Length);
                     client.Close();
                     return;

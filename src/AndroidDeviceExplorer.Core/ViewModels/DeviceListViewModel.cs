@@ -16,13 +16,18 @@ public sealed class DeviceListViewModel : ObservableObject
     private bool _hasList;
     private AdbError? _error;
     private string? _notice;
+    private DeviceViewModel? _selected;
 
     /// <param name="service">The live device list.</param>
+    /// <param name="files">The explorer that follows the selected device.</param>
+    /// <param name="user">Dialogs.</param>
     /// <param name="texts">The language of the window.</param>
     /// <param name="runOnUiThread">Queues an action on the UI thread, in order.</param>
-    public DeviceListViewModel(IDeviceService service, TextProvider texts, Action<Action> runOnUiThread)
+    public DeviceListViewModel(
+        IDeviceService service, FileExplorerViewModel files, IUserInteraction user, TextProvider texts, Action<Action> runOnUiThread)
     {
         _service = service;
+        Files = files;
         Texts = texts;
         service.DevicesChanged += devices => runOnUiThread(() => Show(devices));
         service.ErrorChanged += error => runOnUiThread(() =>
@@ -30,7 +35,29 @@ public sealed class DeviceListViewModel : ObservableObject
             _error = error;
             UpdateNotice();
         });
+        PairCommand = new UiCommand(
+            _ =>
+            {
+                user.ShowPairing();
+                return System.Threading.Tasks.Task.CompletedTask;
+            },
+            _ => _isActive,
+            _ => { });
         UpdateNotice();
+    }
+
+    public FileExplorerViewModel Files { get; }
+
+    public UiCommand PairCommand { get; }
+
+    public DeviceViewModel? SelectedDevice
+    {
+        get => _selected;
+        set
+        {
+            Set(ref _selected, value);
+            UpdateFiles();
+        }
     }
 
     public TextProvider Texts { get; }
@@ -49,6 +76,7 @@ public sealed class DeviceListViewModel : ObservableObject
         }
 
         _isActive = isActive;
+        PairCommand.Refresh();
         if (isActive)
         {
             _service.Start();
@@ -57,6 +85,7 @@ public sealed class DeviceListViewModel : ObservableObject
         {
             _service.Stop();
             Devices.Clear();
+            SelectedDevice = null;
             _hasList = false;
             _error = null;
         }
@@ -98,8 +127,17 @@ public sealed class DeviceListViewModel : ObservableObject
         }
 
         _hasList = true;
+        if (SelectedDevice is null || !Devices.Contains(SelectedDevice))
+        {
+            SelectedDevice = Devices.FirstOrDefault(row => row.Status == DeviceStatus.Online);
+        }
+
+        UpdateFiles();
         UpdateNotice();
     }
+
+    private void UpdateFiles() =>
+        Files.SetDevice(_selected is { Status: DeviceStatus.Online } device ? device.Id : null);
 
     private void UpdateNotice()
     {

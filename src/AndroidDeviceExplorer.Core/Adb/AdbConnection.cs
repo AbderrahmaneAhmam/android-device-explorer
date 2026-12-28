@@ -53,11 +53,7 @@ internal sealed class AdbConnection : IDisposable
         header.CopyTo(message, 0);
         payload.CopyTo(message, header.Length);
 
-        await GuardAsync(async stream =>
-        {
-            await stream.WriteAsync(message, 0, message.Length, _cancellationToken).ConfigureAwait(false);
-            return true;
-        }).ConfigureAwait(false);
+        await WriteAsync(message, message.Length).ConfigureAwait(false);
 
         var status = Encoding.ASCII.GetString(await ReadExactAsync(4).ConfigureAwait(false));
         if (status == "OKAY")
@@ -70,6 +66,13 @@ internal sealed class AdbConnection : IDisposable
             : $"unexpected status '{status}'";
         throw new AdbException(AdbError.RequestRefused, reason);
     }
+
+    public Task WriteAsync(byte[] buffer, int count) =>
+        GuardAsync(async stream =>
+        {
+            await stream.WriteAsync(buffer, 0, count, _cancellationToken).ConfigureAwait(false);
+            return true;
+        });
 
     /// <summary>Reads text preceded by its length as four hexadecimal digits.</summary>
     public async Task<string> ReadBlockAsync()

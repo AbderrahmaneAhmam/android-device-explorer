@@ -19,6 +19,15 @@
       </Button>
     </Buttons>
   </Commands>
+  <!-- Visual Studio's own Android toolbar, after Device Log, and Tools > Android. Same IDs in 2022 and 2026. -->
+  <CommandPlacements>
+    <CommandPlacement guid="CommandSetGuid" id="OpenWindowCommand" priority="0x0105">
+      <Parent guid="VsAndroidGuid" id="ToolbarGroup" />
+    </CommandPlacement>
+    <CommandPlacement guid="CommandSetGuid" id="OpenWindowCommand" priority="0x0105">
+      <Parent guid="VsAndroidGuid" id="ToolsMenuGroup" />
+    </CommandPlacement>
+  </CommandPlacements>
   <VisibilityConstraints>
     <VisibilityItem guid="CommandSetGuid" id="OpenWindowCommand" context="AndroidSolutionContextGuid" />
   </VisibilityConstraints>
@@ -28,5 +37,9 @@
       <IDSymbol name="OpenWindowCommand" value="0x0100" />
     </GuidSymbol>
     <GuidSymbol name="AndroidSolutionContextGuid" value="{f8e1b9d2-5a47-4c36-b0e9-1d7c6a3f5b84}" />
+    <GuidSymbol name="VsAndroidGuid" value="{1cfa0a04-4933-454a-a332-2348cb39cb40}">
+      <IDSymbol name="ToolbarGroup" value="0x0001" />
+      <IDSymbol name="ToolsMenuGroup" value="0x0012" />
+    </GuidSymbol>
   </Symbols>
 </CommandTable>

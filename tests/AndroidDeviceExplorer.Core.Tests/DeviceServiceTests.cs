@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -140,8 +141,11 @@ public class DeviceServiceTests
             return Task.Delay(Timeout.Infinite, cancellationToken);
         }
 
-        public Task<ShellResult> ShellAsync(string serial, string command, CancellationToken cancellationToken) =>
+        public Task<ShellResult> ShellAsync(
+            string serial, string command, Stream? input, Stream? output, CancellationToken cancellationToken) =>
             Task.FromResult(new ShellResult(Shell(serial), string.Empty, 0));
+
+        public Task<string> QueryAsync(string service, CancellationToken cancellationToken) => Task.FromResult(string.Empty);
     }
 
     private sealed class FakeProcesses : IProcessRunner

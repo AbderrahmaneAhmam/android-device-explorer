@@ -78,4 +78,232 @@
   <data name="Options_SdkFolderDescription" xml:space="preserve">
     <value>Laissez vide pour détecter le SDK automatiquement.</value>
   </data>
+  <data name="Window_Pair" xml:space="preserve">
+    <value>Associer un appareil</value>
+  </data>
+  <data name="Files_SharedStorage" xml:space="preserve">
+    <value>Stockage partagé</value>
+  </data>
+  <data name="Files_LockedApp" xml:space="preserve">
+    <value>{0} (pas une version Debug)</value>
+  </data>
+  <data name="Files_Place" xml:space="preserve">
+    <value>Emplacement</value>
+  </data>
+  <data name="Files_Path" xml:space="preserve">
+    <value>Chemin</value>
+  </data>
+  <data name="Files_Filter" xml:space="preserve">
+    <value>Filtrer par nom</value>
+  </data>
+  <data name="Files_Up" xml:space="preserve">
+    <value>Dossier parent</value>
+  </data>
+  <data name="Files_Refresh" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="Files_CopyToPc" xml:space="preserve">
+    <value>Copier vers le PC</value>
+  </data>
+  <data name="Files_Add" xml:space="preserve">
+    <value>Ajouter des fichiers</value>
+  </data>
+  <data name="Files_NewFolder" xml:space="preserve">
+    <value>Nouveau dossier</value>
+  </data>
+  <data name="Files_Open" xml:space="preserve">
+    <value>Ouvrir</value>
+  </data>
+  <data name="Files_Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="Files_Copying" xml:space="preserve">
+    <value>Copie de {0}…</value>
+  </data>
+  <data name="Files_Copied" xml:space="preserve">
+    <value>Copie vers le PC terminée.</value>
+  </data>
+  <data name="Files_Added" xml:space="preserve">
+    <value>Ajout à l’appareil terminé.</value>
+  </data>
+  <data name="Files_Cancelled" xml:space="preserve">
+    <value>La copie a été annulée.</value>
+  </data>
+  <data name="Files_SelectDevice" xml:space="preserve">
+    <value>Sélectionnez un appareil en ligne pour voir ses fichiers.</value>
+  </data>
+  <data name="Column_Name" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="Column_Size" xml:space="preserve">
+    <value>Taille</value>
+  </data>
+  <data name="Column_Modified" xml:space="preserve">
+    <value>Modifié le</value>
+  </data>
+  <data name="Column_Permissions" xml:space="preserve">
+    <value>Autorisations</value>
+  </data>
+  <data name="Error_PermissionDenied" xml:space="preserve">
+    <value>Android n’autorise pas l’accès à ce dossier ou fichier.</value>
+  </data>
+  <data name="Error_NotDebuggable" xml:space="preserve">
+    <value>Les fichiers privés de cette application ne peuvent pas être ouverts. Installez une version Debug.</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>Ce dossier ou fichier n’existe pas sur l’appareil.</value>
+  </data>
+  <data name="Error_DeviceFull" xml:space="preserve">
+    <value>L’espace est insuffisant sur l’appareil.</value>
+  </data>
+  <data name="Error_DeviceTooOld" xml:space="preserve">
+    <value>La copie de fichiers nécessite Android 7 ou version ultérieure.</value>
+  </data>
+  <data name="Error_Disconnected" xml:space="preserve">
+    <value>L’appareil s’est déconnecté avant la fin de l’opération.</value>
+  </data>
+  <data name="Error_Pc" xml:space="preserve">
+    <value>Impossible de lire ou d’écrire le fichier sur ce PC : {0}</value>
+  </data>
+  <data name="Error_InvalidName" xml:space="preserve">
+    <value>Ce nom ne peut pas être utilisé. Choisissez un nom sans « / ».</value>
+  </data>
+  <data name="Error_Other" xml:space="preserve">
+    <value>L’opération a échoué. Consultez les détails dans la fenêtre Sortie, sous Android Device Explorer.</value>
+  </data>
+  <data name="Conflict_Title" xml:space="preserve">
+    <value>Le fichier existe déjà</value>
+  </data>
+  <data name="Conflict_Question" xml:space="preserve">
+    <value>« {0} » existe déjà à cet emplacement.</value>
+  </data>
+  <data name="Conflict_Replace" xml:space="preserve">
+    <value>Remplacer</value>
+  </data>
+  <data name="Conflict_KeepBoth" xml:space="preserve">
+    <value>Conserver les deux</value>
+  </data>
+  <data name="Conflict_Skip" xml:space="preserve">
+    <value>Ignorer</value>
+  </data>
+  <data name="Conflict_ApplyToAll" xml:space="preserve">
+    <value>Appliquer à tous les fichiers</value>
+  </data>
+  <data name="Dialog_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Dialog_FolderName" xml:space="preserve">
+    <value>Nom du dossier</value>
+  </data>
+  <data name="Pair_TabQr" xml:space="preserve">
+    <value>Code QR</value>
+  </data>
+  <data name="Pair_TabPin" xml:space="preserve">
+    <value>Code PIN</value>
+  </data>
+  <data name="Pair_TabNetwork" xml:space="preserve">
+    <value>Sur le réseau</value>
+  </data>
+  <data name="Pair_QrSteps" xml:space="preserve">
+    <value>Sur le téléphone, ouvrez Paramètres &gt; Options pour les développeurs &gt; Débogage sans fil, choisissez « Associer l’appareil avec un code QR » et scannez ce code. Le téléphone et ce PC doivent être sur le même réseau.</value>
+  </data>
+  <data name="Pair_PinSteps" xml:space="preserve">
+    <value>Sur le téléphone, ouvrez Débogage sans fil et choisissez « Associer l’appareil avec un code d’association ». Sélectionnez le téléphone ci-dessous, ou saisissez l’adresse IP et le port affichés.</value>
+  </data>
+  <data name="Pair_NetworkSteps" xml:space="preserve">
+    <value>Le débogage sans fil est activé sur ces téléphones. Un téléphone déjà associé à ce PC se connecte sans code.</value>
+  </data>
+  <data name="Pair_NewCode" xml:space="preserve">
+    <value>Nouveau code</value>
+  </data>
+  <data name="Pair_Address" xml:space="preserve">
+    <value>Adresse IP et port</value>
+  </data>
+  <data name="Pair_Pin" xml:space="preserve">
+    <value>Code PIN à 6 chiffres</value>
+  </data>
+  <data name="Pair_Pair" xml:space="preserve">
+    <value>Associer</value>
+  </data>
+  <data name="Pair_Connect" xml:space="preserve">
+    <value>Connecter</value>
+  </data>
+  <data name="Pair_Phones" xml:space="preserve">
+    <value>Téléphones trouvés</value>
+  </data>
+  <data name="Pair_QrWaiting" xml:space="preserve">
+    <value>En attente du scan du code par un téléphone…</value>
+  </data>
+  <data name="Pair_QrExpired" xml:space="preserve">
+    <value>Ce code a expiré. Créez-en un nouveau.</value>
+  </data>
+  <data name="Pair_QrFailed" xml:space="preserve">
+    <value>L’association a échoué. Créez un nouveau code et scannez-le à nouveau.</value>
+  </data>
+  <data name="Pair_Pairing" xml:space="preserve">
+    <value>Association en cours…</value>
+  </data>
+  <data name="Pair_PinFailed" xml:space="preserve">
+    <value>Ce code PIN n’a pas fonctionné. Saisissez le nouveau code affiché sur votre téléphone.</value>
+  </data>
+  <data name="Pair_NotConnected" xml:space="preserve">
+    <value>Le téléphone est associé, mais pas encore connecté. Connectez-le depuis l’onglet « Sur le réseau ».</value>
+  </data>
+  <data name="Pair_Connected" xml:space="preserve">
+    <value>Connecté.</value>
+  </data>
+  <data name="Pair_Connecting" xml:space="preserve">
+    <value>Connexion en cours…</value>
+  </data>
+  <data name="Pair_ConnectFailed" xml:space="preserve">
+    <value>Le téléphone a refusé la connexion. Associez-le d’abord avec un code QR ou un code PIN.</value>
+  </data>
+  <data name="Pair_Searching" xml:space="preserve">
+    <value>Recherche sur le réseau…</value>
+  </data>
+  <data name="Pair_NothingFound" xml:space="preserve">
+    <value>Aucun téléphone trouvé. Vérifiez que le débogage sans fil est activé, que le téléphone est sur le même Wi-Fi et que le réseau autorise la découverte. Vous pouvez aussi saisir l’adresse dans l’onglet Code PIN.</value>
+  </data>
+  <data name="Pair_AllConnected" xml:space="preserve">
+    <value>Les téléphones trouvés sont déjà connectés.</value>
+  </data>
+  <data name="Files_Rename" xml:space="preserve">
+    <value>Renommer</value>
+  </data>
+  <data name="Files_Delete" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="Files_CopyPath" xml:space="preserve">
+    <value>Copier le chemin</value>
+  </data>
+  <data name="Files_Deleting" xml:space="preserve">
+    <value>Suppression en cours…</value>
+  </data>
+  <data name="Files_Deleted" xml:space="preserve">
+    <value>Suppression de l’appareil terminée.</value>
+  </data>
+  <data name="Files_DeleteCancelled" xml:space="preserve">
+    <value>Suppression arrêtée. Les éléments déjà supprimés ne peuvent pas être restaurés.</value>
+  </data>
+  <data name="Delete_File" xml:space="preserve">
+    <value>Supprimer définitivement « {0} » ? Android n’a pas de corbeille ici.</value>
+  </data>
+  <data name="Delete_Folder" xml:space="preserve">
+    <value>Supprimer définitivement le dossier « {0} » et tout son contenu ? Android n’a pas de corbeille ici.</value>
+  </data>
+  <data name="Delete_Many" xml:space="preserve">
+    <value>Supprimer définitivement ces {0} éléments, y compris tout le contenu des dossiers ? Android n’a pas de corbeille ici.</value>
+  </data>
+  <data name="Dialog_NewName" xml:space="preserve">
+    <value>Nouveau nom</value>
+  </data>
+  <data name="Error_AlreadyExists" xml:space="preserve">
+    <value>Ce nom existe déjà dans le dossier. Choisissez-en un autre.</value>
+  </data>
+  <data name="Error_Protected" xml:space="preserve">
+    <value>« {0} » ne peut pas être supprimé : Android ou l’application a besoin de ce dossier.</value>
+  </data>
+  <data name="Error_NotDeleted" xml:space="preserve">
+    <value>Ces éléments n’ont pas pu être supprimés : {0}</value>
+  </data>
 </root>

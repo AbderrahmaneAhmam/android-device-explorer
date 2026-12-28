@@ -15,6 +15,9 @@ public enum AdbError
 
     /// <summary>The connection ended before the reply was complete.</summary>
     ConnectionLost,
+
+    /// <summary>The device lacks a feature the operation needs.</summary>
+    DeviceTooOld,
 }
 
 /// <summary>A typed adb failure. The message is English and meant for logs, never for the user.</summary>

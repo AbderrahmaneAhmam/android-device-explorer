@@ -14,8 +14,29 @@ public class ViewModelTests
     private readonly FakeService _service = new();
     private readonly DeviceListViewModel _viewModel;
 
-    public ViewModelTests() => _viewModel = new DeviceListViewModel(
-        _service, new TextProvider(CultureInfo.GetCultureInfo("fr-FR")), action => action());
+    public ViewModelTests()
+    {
+        var texts = new TextProvider(CultureInfo.GetCultureInfo("fr-FR"));
+        var user = new FakeUser();
+        var files = new FileExplorerViewModel(new FakeAdb(), texts, user, action => action(), _ => { }, "unused");
+        _viewModel = new DeviceListViewModel(_service, files, user, texts, action => action());
+    }
+
+    [Fact]
+    public void Files_follow_the_selected_online_device()
+    {
+        _viewModel.SetActive(true);
+        _service.Raise(Device("a", DeviceStatus.Offline), Device("b"));
+        Assert.Equal("b", _viewModel.SelectedDevice!.Id);
+        Assert.True(_viewModel.Files.HasDevice);
+
+        _service.Raise(Device("a", DeviceStatus.Offline), Device("b", DeviceStatus.Offline));
+        Assert.Equal("b", _viewModel.SelectedDevice!.Id);
+        Assert.False(_viewModel.Files.HasDevice);
+
+        _viewModel.SetActive(false);
+        Assert.Null(_viewModel.SelectedDevice);
+    }
 
     [Fact]
     public void Tracks_only_while_the_solution_has_an_android_project()

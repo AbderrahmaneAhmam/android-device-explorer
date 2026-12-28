@@ -78,4 +78,232 @@
   <data name="Options_SdkFolderDescription" xml:space="preserve">
     <value>Leave empty to find the SDK automatically.</value>
   </data>
+  <data name="Window_Pair" xml:space="preserve">
+    <value>Pair device</value>
+  </data>
+  <data name="Files_SharedStorage" xml:space="preserve">
+    <value>Shared storage</value>
+  </data>
+  <data name="Files_LockedApp" xml:space="preserve">
+    <value>{0} (not a Debug build)</value>
+  </data>
+  <data name="Files_Place" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="Files_Path" xml:space="preserve">
+    <value>Path</value>
+  </data>
+  <data name="Files_Filter" xml:space="preserve">
+    <value>Filter by name</value>
+  </data>
+  <data name="Files_Up" xml:space="preserve">
+    <value>Up one folder</value>
+  </data>
+  <data name="Files_Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Files_CopyToPc" xml:space="preserve">
+    <value>Copy to PC</value>
+  </data>
+  <data name="Files_Add" xml:space="preserve">
+    <value>Add files</value>
+  </data>
+  <data name="Files_NewFolder" xml:space="preserve">
+    <value>New folder</value>
+  </data>
+  <data name="Files_Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Files_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Files_Copying" xml:space="preserve">
+    <value>Copying {0}…</value>
+  </data>
+  <data name="Files_Copied" xml:space="preserve">
+    <value>Copied to the PC.</value>
+  </data>
+  <data name="Files_Added" xml:space="preserve">
+    <value>Added to the device.</value>
+  </data>
+  <data name="Files_Cancelled" xml:space="preserve">
+    <value>The copy was cancelled.</value>
+  </data>
+  <data name="Files_SelectDevice" xml:space="preserve">
+    <value>Select an online device to see its files.</value>
+  </data>
+  <data name="Column_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Column_Size" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Column_Modified" xml:space="preserve">
+    <value>Modified</value>
+  </data>
+  <data name="Column_Permissions" xml:space="preserve">
+    <value>Permissions</value>
+  </data>
+  <data name="Error_PermissionDenied" xml:space="preserve">
+    <value>Android doesn’t allow access to this folder or file.</value>
+  </data>
+  <data name="Error_NotDebuggable" xml:space="preserve">
+    <value>This app’s private files can’t be opened. Install a Debug build.</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>This folder or file doesn’t exist on the device.</value>
+  </data>
+  <data name="Error_DeviceFull" xml:space="preserve">
+    <value>There isn’t enough space on the device.</value>
+  </data>
+  <data name="Error_DeviceTooOld" xml:space="preserve">
+    <value>Copying files needs Android 7 or later.</value>
+  </data>
+  <data name="Error_Disconnected" xml:space="preserve">
+    <value>The device disconnected before the operation finished.</value>
+  </data>
+  <data name="Error_Pc" xml:space="preserve">
+    <value>The file couldn’t be written or read on this PC: {0}</value>
+  </data>
+  <data name="Error_InvalidName" xml:space="preserve">
+    <value>This name can’t be used. Choose a name without “/”.</value>
+  </data>
+  <data name="Error_Other" xml:space="preserve">
+    <value>The operation failed. Details are in the Output window, under Android Device Explorer.</value>
+  </data>
+  <data name="Conflict_Title" xml:space="preserve">
+    <value>File already exists</value>
+  </data>
+  <data name="Conflict_Question" xml:space="preserve">
+    <value>“{0}” already exists here.</value>
+  </data>
+  <data name="Conflict_Replace" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="Conflict_KeepBoth" xml:space="preserve">
+    <value>Keep both</value>
+  </data>
+  <data name="Conflict_Skip" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="Conflict_ApplyToAll" xml:space="preserve">
+    <value>Do this for all files</value>
+  </data>
+  <data name="Dialog_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Dialog_FolderName" xml:space="preserve">
+    <value>Folder name</value>
+  </data>
+  <data name="Pair_TabQr" xml:space="preserve">
+    <value>QR code</value>
+  </data>
+  <data name="Pair_TabPin" xml:space="preserve">
+    <value>PIN</value>
+  </data>
+  <data name="Pair_TabNetwork" xml:space="preserve">
+    <value>On the network</value>
+  </data>
+  <data name="Pair_QrSteps" xml:space="preserve">
+    <value>On the phone, open Settings &gt; Developer options &gt; Wireless debugging, choose “Pair device with QR code” and scan this code. The phone and this PC must be on the same network.</value>
+  </data>
+  <data name="Pair_PinSteps" xml:space="preserve">
+    <value>On the phone, open Wireless debugging and choose “Pair device with pairing code”. Select the phone below, or type the IP address and port it shows.</value>
+  </data>
+  <data name="Pair_NetworkSteps" xml:space="preserve">
+    <value>These phones have Wireless debugging on. A phone paired with this PC before connects without a code.</value>
+  </data>
+  <data name="Pair_NewCode" xml:space="preserve">
+    <value>New code</value>
+  </data>
+  <data name="Pair_Address" xml:space="preserve">
+    <value>IP address and port</value>
+  </data>
+  <data name="Pair_Pin" xml:space="preserve">
+    <value>6-digit PIN</value>
+  </data>
+  <data name="Pair_Pair" xml:space="preserve">
+    <value>Pair</value>
+  </data>
+  <data name="Pair_Connect" xml:space="preserve">
+    <value>Connect</value>
+  </data>
+  <data name="Pair_Phones" xml:space="preserve">
+    <value>Phones found</value>
+  </data>
+  <data name="Pair_QrWaiting" xml:space="preserve">
+    <value>Waiting for a phone to scan the code…</value>
+  </data>
+  <data name="Pair_QrExpired" xml:space="preserve">
+    <value>This code has expired. Create a new one.</value>
+  </data>
+  <data name="Pair_QrFailed" xml:space="preserve">
+    <value>Pairing didn’t work. Create a new code and scan it again.</value>
+  </data>
+  <data name="Pair_Pairing" xml:space="preserve">
+    <value>Pairing…</value>
+  </data>
+  <data name="Pair_PinFailed" xml:space="preserve">
+    <value>That PIN didn’t work. Enter the new one shown on your phone.</value>
+  </data>
+  <data name="Pair_NotConnected" xml:space="preserve">
+    <value>The phone is paired, but not connected yet. Connect it from the “On the network” tab.</value>
+  </data>
+  <data name="Pair_Connected" xml:space="preserve">
+    <value>Connected.</value>
+  </data>
+  <data name="Pair_Connecting" xml:space="preserve">
+    <value>Connecting…</value>
+  </data>
+  <data name="Pair_ConnectFailed" xml:space="preserve">
+    <value>The phone refused the connection. Pair it first with a QR code or a PIN.</value>
+  </data>
+  <data name="Pair_Searching" xml:space="preserve">
+    <value>Searching the network…</value>
+  </data>
+  <data name="Pair_NothingFound" xml:space="preserve">
+    <value>No phones found. Check that Wireless debugging is on, that the phone is on the same Wi-Fi, and that the network allows discovery. You can also type the address in the PIN tab.</value>
+  </data>
+  <data name="Pair_AllConnected" xml:space="preserve">
+    <value>The phones found are already connected.</value>
+  </data>
+  <data name="Files_Rename" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="Files_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Files_CopyPath" xml:space="preserve">
+    <value>Copy path</value>
+  </data>
+  <data name="Files_Deleting" xml:space="preserve">
+    <value>Deleting…</value>
+  </data>
+  <data name="Files_Deleted" xml:space="preserve">
+    <value>Deleted from the device.</value>
+  </data>
+  <data name="Files_DeleteCancelled" xml:space="preserve">
+    <value>Stopped. Items already deleted can’t be restored.</value>
+  </data>
+  <data name="Delete_File" xml:space="preserve">
+    <value>Permanently delete “{0}”? Android has no recycle bin here.</value>
+  </data>
+  <data name="Delete_Folder" xml:space="preserve">
+    <value>Permanently delete the folder “{0}” and everything in it? Android has no recycle bin here.</value>
+  </data>
+  <data name="Delete_Many" xml:space="preserve">
+    <value>Permanently delete these {0} items, including everything in the folders? Android has no recycle bin here.</value>
+  </data>
+  <data name="Dialog_NewName" xml:space="preserve">
+    <value>New name</value>
+  </data>
+  <data name="Error_AlreadyExists" xml:space="preserve">
+    <value>This name already exists in the folder. Choose another one.</value>
+  </data>
+  <data name="Error_Protected" xml:space="preserve">
+    <value>“{0}” can’t be deleted: Android or the app needs this folder.</value>
+  </data>
+  <data name="Error_NotDeleted" xml:space="preserve">
+    <value>These items couldn’t be deleted: {0}</value>
+  </data>
 </root>

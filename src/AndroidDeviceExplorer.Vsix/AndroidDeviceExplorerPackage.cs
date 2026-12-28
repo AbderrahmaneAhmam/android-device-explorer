@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.Design;
+using System.Diagnostics;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
@@ -9,6 +11,7 @@ using System.Threading.Tasks;
 using AndroidDeviceExplorer.Core.Adb;
 using AndroidDeviceExplorer.Core.Devices;
 using AndroidDeviceExplorer.Core.Localization;
+using AndroidDeviceExplorer.Core.Pairing;
 using AndroidDeviceExplorer.Core.ViewModels;
 using Microsoft.VisualStudio;
 using Microsoft.VisualStudio.Shell;
@@ -40,6 +43,7 @@ public sealed class AndroidDeviceExplorerPackage : AsyncPackage
     private DeviceService? _devices;
     private DeviceListViewModel? _viewModel;
     private bool _reopenWindow;
+    private string? _openedFilesFolder;
 
     public override IVsAsyncToolWindowFactory? GetAsyncToolWindowFactory(Guid toolWindowType) =>
         toolWindowType == new Guid(PackageIds.DeviceExplorerWindow) ? this : null;
@@ -59,8 +63,13 @@ public sealed class AndroidDeviceExplorerPackage : AsyncPackage
         var sdk = new AndroidSdk(() => new[] { options.SdkFolder }.Concat(AndroidSdk.GetDefaultFolders()));
         var port = AdbClient.GetConfiguredPort(Environment.GetEnvironmentVariable("ANDROID_ADB_SERVER_PORT"));
         var log = new OutputLog(this);
-        _devices = new DeviceService(new AdbClient(port), sdk, new ProcessRunner(), log.Write);
-        _viewModel = new DeviceListViewModel(_devices, texts, RunOnUiThread);
+        var adb = new AdbClient(port);
+        _devices = new DeviceService(adb, sdk, new ProcessRunner(), log.Write);
+        _openedFilesFolder = Path.Combine(
+            Path.GetTempPath(), "AndroidDeviceExplorer", Process.GetCurrentProcess().Id.ToString(CultureInfo.InvariantCulture));
+        var user = new VisualStudioInteraction(this, texts, () => new PairingViewModel(new PairingService(adb), texts, log.Write));
+        var files = new FileExplorerViewModel(adb, texts, user, RunOnUiThread, log.Write, _openedFilesFolder);
+        _viewModel = new DeviceListViewModel(_devices, files, user, texts, RunOnUiThread);
 
         if (await GetServiceAsync(typeof(IMenuCommandService)) is OleMenuCommandService commands)
         {
@@ -88,9 +97,33 @@ public sealed class AndroidDeviceExplorerPackage : AsyncPackage
         {
             _projects?.Dispose();
             _devices?.Dispose();
+            DeleteOpenedFiles();
         }
 
         base.Dispose(disposing);
+    }
+
+    // They can hold an app's private data.
+    private void DeleteOpenedFiles()
+    {
+        if (_openedFilesFolder is null || !Directory.Exists(_openedFilesFolder))
+        {
+            return;
+        }
+
+        try
+        {
+            foreach (var file in Directory.GetFiles(_openedFilesFolder, "*", SearchOption.AllDirectories))
+            {
+                File.SetAttributes(file, FileAttributes.Normal);
+            }
+
+            Directory.Delete(_openedFilesFolder, recursive: true);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            // Another program still uses one.
+        }
     }
 
     private void OnProjectsChanged()

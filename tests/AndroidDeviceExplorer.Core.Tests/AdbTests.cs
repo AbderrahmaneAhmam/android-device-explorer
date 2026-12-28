@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading;
@@ -52,6 +53,35 @@ public class AdbTests
 
         Assert.Equal(("ملف é", "oops", 7), (result.Output, result.Error, result.ExitCode));
         Assert.Contains("shell,v2,raw:ls 'é'", server.Requests);
+    }
+
+    [Fact]
+    public async Task Shell_streams_input_and_output()
+    {
+        var sent = Enumerable.Range(0, 200_000).Select(i => (byte)i).ToArray();
+        using var server = new FakeAdbServer
+        {
+            ShellInput = new MemoryStream(),
+            ShellReply = FakeAdbServer.Packet(1, new byte[] { 0, 255 }).Concat(FakeAdbServer.Packet(3, new byte[] { 0 })).ToArray(),
+        };
+        using var output = new MemoryStream();
+
+        var result = await new AdbClient(server.Port).ShellAsync("s1", "cat", new MemoryStream(sent), output, None);
+
+        Assert.Equal(sent, server.ShellInput.ToArray());
+        Assert.Equal(new byte[] { 0, 255 }, output.ToArray());
+        Assert.Equal((string.Empty, 0), (result.Output, result.ExitCode));
+    }
+
+    [Fact]
+    public async Task Unreadable_input_ends_the_command()
+    {
+        using var server = new FakeAdbServer { ShellInput = new MemoryStream() };
+
+        var shell = new AdbClient(server.Port).ShellAsync("s1", "cat", new BrokenStream(), null, None);
+
+        Assert.Same(shell, await Task.WhenAny(shell, Task.Delay(TimeSpan.FromSeconds(10))));
+        await Assert.ThrowsAsync<IOException>(() => shell);
     }
 
     [Fact]
@@ -120,5 +150,11 @@ public class AdbTests
 
         Assert.Equal(@"C:\sdk\platform-tools\adb.exe", sdk.FindAdb());
         Assert.Null(sdk.FindEmulator());
+    }
+
+    private sealed class BrokenStream : MemoryStream
+    {
+        public override Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken) =>
+            Task.FromException<int>(new IOException("unplugged"));
     }
 }
