@@ -24,7 +24,7 @@ internal sealed class OutputLog
             if (_pane is null && await _package.GetServiceAsync(typeof(SVsOutputWindow)) is IVsOutputWindow output)
             {
                 var id = PaneId;
-                output.CreatePane(ref id, "Android Device Explorer", fInitVisible: 1, fClearWithSolution: 0);
+                output.CreatePane(ref id, "Device Explorer for Android", fInitVisible: 1, fClearWithSolution: 0);
                 output.GetPane(ref id, out _pane);
             }
 

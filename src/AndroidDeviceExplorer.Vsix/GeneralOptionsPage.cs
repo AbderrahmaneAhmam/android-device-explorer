@@ -9,7 +9,7 @@ using Microsoft.VisualStudio.Shell;
 
 namespace AndroidDeviceExplorer.Vsix;
 
-/// <summary>Tools > Options > Android Device Explorer. Labels follow Visual Studio's language, like the page around them.</summary>
+/// <summary>Tools > Options > Device Explorer for Android. Labels follow Visual Studio's language, like the page around them.</summary>
 [Guid("7b4d9e18-c2f5-4067-ae31-58d6b90c7f12")]
 public sealed class GeneralOptionsPage : DialogPage
 {

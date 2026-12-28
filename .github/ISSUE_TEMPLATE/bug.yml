@@ -47,5 +47,5 @@ body:
     id: log
     attributes:
       label: Log
-      description: View > Output, then choose "Android Device Explorer"
+      description: View > Output, then choose "Device Explorer for Android"
       render: text

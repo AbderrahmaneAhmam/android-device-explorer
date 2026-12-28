@@ -13,7 +13,7 @@
 ## Open the window
 
 Select the phone button on the Android toolbar, next to Device Log. The command is also in **Tools > Android** and in
-**View > Other Windows > Android Device Explorer**.
+**View > Other Windows > Device Explorer for Android**.
 
 ## Devices
 
@@ -54,7 +54,7 @@ Opened files go to a temporary folder that is deleted when Visual Studio closes.
 
 ## Settings
 
-**Tools > Options > Android Device Explorer** has two settings. Restart Visual Studio after changing them.
+**Tools > Options > Device Explorer for Android** has two settings. Restart Visual Studio after changing them.
 
 - **Language:** Visual Studio's language by default
 - **Android SDK folder:** needed only if the SDK isn't found by itself

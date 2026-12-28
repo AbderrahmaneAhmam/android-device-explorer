@@ -71,8 +71,13 @@ jobs:
           $manifest.repo = "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY"
           $manifest | ConvertTo-Json -Depth 5 | Set-Content marketplace/publishManifest.json
 
-          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
-          $publisher = & $vswhere -latest -products * -find 'VSSDK\VisualStudioIntegration\Tools\Bin\VsixPublisher.exe' | Select-Object -First 1
-          if (-not $publisher) { throw 'VsixPublisher.exe was not found on this runner.' }
+          # The publishing tool comes with the SDK package that builds the extension.
+          dotnet restore src/AndroidDeviceExplorer.Vsix
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $packages = (dotnet nuget locals global-packages --list) -replace '^global-packages: ', ''
+          [xml]$versions = Get-Content Directory.Packages.props
+          $version = $versions.SelectSingleNode("//PackageVersion[@Include='Microsoft.VSSDK.BuildTools']").Version
+          $publisher = Join-Path $packages "microsoft.vssdk.buildtools/$version/tools/VSSDK/bin/VsixPublisher.exe"
+          if (-not (Test-Path $publisher)) { throw "VsixPublisher.exe was not found: $publisher" }
           & $publisher publish -payload AndroidDeviceExplorer.vsix -publishManifest marketplace/publishManifest.json -oidc
           exit $LASTEXITCODE

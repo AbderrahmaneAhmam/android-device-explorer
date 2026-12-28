@@ -29,7 +29,7 @@ namespace AndroidDeviceExplorer.Vsix;
 [Guid(PackageIds.Package)]
 [ProvideMenuResource("Menus.ctmenu", 1)]
 [ProvideToolWindow(typeof(DeviceExplorerWindow), Style = VsDockStyle.Tabbed, Window = ToolWindowGuids.SolutionExplorer)]
-[ProvideOptionPage(typeof(GeneralOptionsPage), "Android Device Explorer", "General", 120, 121, supportsAutomation: true)]
+[ProvideOptionPage(typeof(GeneralOptionsPage), "Device Explorer for Android", "General", 120, 121, supportsAutomation: true)]
 [ProvideUIContextRule(
     PackageIds.AndroidSolutionContext,
     name: "Solution has an Android project",
