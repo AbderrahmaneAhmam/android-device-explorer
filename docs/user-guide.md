@@ -21,6 +21,14 @@ The list follows what `adb` sees and updates by itself. Stopped emulators are li
 
 A device marked **Unauthorized** is waiting for you: unlock the phone and accept the debugging prompt.
 
+### Start and stop an emulator
+
+Select the green arrow next to a stopped emulator to start it, and the square next to a running one to stop it.
+It stays marked **Starting** until Android is ready, then its files can be opened. You can stop it before that too.
+
+Stopping works like closing the emulator's window. The emulator keeps running when Visual Studio closes.
+To create an emulator, use **Tools > Android > Android Device Manager**.
+
 ## Pair a phone over Wi-Fi
 
 On the phone, turn on **Settings > Developer options > Wireless debugging**. Then select **Pair device** in the window.

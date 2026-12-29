@@ -1,3 +1,4 @@
+using System;
 using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
@@ -8,6 +9,11 @@ public interface IProcessRunner
 {
     /// <summary>Runs a tool without a window and returns its standard output.</summary>
     Task<string> RunAsync(string fileName, string arguments, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Starts a program that keeps running, even after Visual Studio closes. Ends with its exit code.
+    /// </summary>
+    Task<int> RunProgramAsync(string fileName, string arguments, Action<string> onOutputLine);
 }
 
 public sealed class ProcessRunner : IProcessRunner
@@ -64,5 +70,39 @@ public sealed class ProcessRunner : IProcessRunner
         {
             return output.ToString();
         }
+    }
+
+    public async Task<int> RunProgramAsync(string fileName, string arguments, Action<string> onOutputLine)
+    {
+        using var process = new Process
+        {
+            StartInfo = new ProcessStartInfo(fileName, arguments)
+            {
+                UseShellExecute = false,
+                CreateNoWindow = true,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+            },
+            EnableRaisingEvents = true,
+        };
+        var exited = new TaskCompletionSource<int>(TaskCreationOptions.RunContinuationsAsynchronously);
+        void OnLine(object sender, DataReceivedEventArgs e)
+        {
+            if (e.Data is not null)
+            {
+                onOutputLine(e.Data);
+            }
+        }
+
+        process.OutputDataReceived += OnLine;
+        process.ErrorDataReceived += OnLine;
+        process.Exited += (_, _) => exited.TrySetResult(process.ExitCode);
+
+        process.Start();
+        process.BeginOutputReadLine();
+        process.BeginErrorReadLine();
+        var code = await exited.Task.ConfigureAwait(false);
+        await Task.Delay(100).ConfigureAwait(false); // lets the last lines arrive
+        return code;
     }
 }

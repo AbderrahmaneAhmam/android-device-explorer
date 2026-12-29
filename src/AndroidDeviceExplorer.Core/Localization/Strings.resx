@@ -306,4 +306,22 @@
   <data name="Error_NotDeleted" xml:space="preserve">
     <value>These items couldn’t be deleted: {0}</value>
   </data>
+  <data name="Status_Stopping" xml:space="preserve">
+    <value>Stopping</value>
+  </data>
+  <data name="Device_Start" xml:space="preserve">
+    <value>Start {0}</value>
+  </data>
+  <data name="Device_Stop" xml:space="preserve">
+    <value>Stop {0}</value>
+  </data>
+  <data name="Error_EmulatorStart" xml:space="preserve">
+    <value>The emulator couldn’t be started. Details are in the Output window, under Device Explorer for Android.</value>
+  </data>
+  <data name="Error_EmulatorStartReason" xml:space="preserve">
+    <value>The emulator couldn’t be started. It reported: {0}</value>
+  </data>
+  <data name="Error_EmulatorStop" xml:space="preserve">
+    <value>The emulator couldn’t be stopped. Close its window instead.</value>
+  </data>
 </root>

@@ -306,4 +306,22 @@
   <data name="Error_NotDeleted" xml:space="preserve">
     <value>Ces éléments n’ont pas pu être supprimés : {0}</value>
   </data>
+  <data name="Status_Stopping" xml:space="preserve">
+    <value>Arrêt en cours</value>
+  </data>
+  <data name="Device_Start" xml:space="preserve">
+    <value>Démarrer {0}</value>
+  </data>
+  <data name="Device_Stop" xml:space="preserve">
+    <value>Arrêter {0}</value>
+  </data>
+  <data name="Error_EmulatorStart" xml:space="preserve">
+    <value>Impossible de démarrer l’émulateur. Consultez les détails dans la fenêtre Sortie, sous Device Explorer for Android.</value>
+  </data>
+  <data name="Error_EmulatorStartReason" xml:space="preserve">
+    <value>Impossible de démarrer l’émulateur. Il a signalé : {0}</value>
+  </data>
+  <data name="Error_EmulatorStop" xml:space="preserve">
+    <value>Impossible d’arrêter l’émulateur. Fermez plutôt sa fenêtre.</value>
+  </data>
 </root>

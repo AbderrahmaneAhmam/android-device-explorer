@@ -11,6 +11,8 @@ public sealed class DeviceViewModel : ObservableObject
     private string _statusText = string.Empty;
     private string? _hint;
     private DeviceStatus _status;
+    private bool _canStart;
+    private bool _canStop;
 
     public DeviceViewModel(AndroidDevice device, TextProvider texts)
     {
@@ -21,6 +23,9 @@ public sealed class DeviceViewModel : ObservableObject
 
     public string Id { get; }
 
+    /// <summary>What adb calls the device, or null while adb doesn't see it.</summary>
+    public string? Serial { get; private set; }
+
     public string Name { get => _name; private set => Set(ref _name, value); }
 
     public string Details { get => _details; private set => Set(ref _details, value); }
@@ -28,6 +33,14 @@ public sealed class DeviceViewModel : ObservableObject
     public DeviceStatus Status { get => _status; private set => Set(ref _status, value); }
 
     public string StatusText { get => _statusText; private set => Set(ref _statusText, value); }
+
+    public bool CanStart { get => _canStart; private set => Set(ref _canStart, value); }
+
+    public bool CanStop { get => _canStop; private set => Set(ref _canStop, value); }
+
+    public string StartText => _texts.Format("Device_Start", Name);
+
+    public string StopText => _texts.Format("Device_Stop", Name);
 
     /// <summary>What the user should do next, if anything.</summary>
     public string? Hint { get => _hint; private set => Set(ref _hint, value); }
@@ -40,6 +53,10 @@ public sealed class DeviceViewModel : ObservableObject
             ? connection
             : _texts.Format("Device_Details", device.AndroidVersion, connection);
         Status = device.Status;
+        Serial = device.Serial;
+        CanStart = device.Status == DeviceStatus.Stopped;
+        CanStop = device.Connection == DeviceConnection.Emulator && device.Serial is not null
+            && device.Status != DeviceStatus.Stopping;
         StatusText = _texts["Status_" + device.Status];
         Hint = device.Status == DeviceStatus.Unauthorized ? _texts["Hint_Unauthorized"] : null;
     }

@@ -37,8 +37,8 @@ $devenv = & $vswhere -latest -property productPath
 & $devenv /rootsuffix Exp
 ```
 
-Open a MAUI or Android solution there. If the button is missing in a new experimental instance, close it and run
-`devenv /rootsuffix Exp /updateconfiguration` once.
+Open a MAUI or Android solution there. If the button is missing or does nothing, close the instance and run
+`devenv /rootsuffix Exp /updateconfiguration`. The experimental instance doesn't always notice a new build by itself.
 
 To debug, set `AndroidDeviceExplorer.Vsix` as the startup project and press F5.
 
@@ -49,6 +49,7 @@ Automated tests can't cover what needs Visual Studio or a real device. Try the p
 - **Availability:** a solution without mobile, .NET for Android, MAUI with Android, and iOS only
 - **Files:** names with spaces, accents, quotes and Arabic letters, on shared storage and in an app
 - **Copies:** cancel one, and disconnect the device during another
+- **Emulators:** start one, stop it while it starts, stop it when it is online, and start it again
 - **Appearance:** light and dark themes, French, and keyboard only
 
 Use a phone or emulator whose files you can afford to lose.

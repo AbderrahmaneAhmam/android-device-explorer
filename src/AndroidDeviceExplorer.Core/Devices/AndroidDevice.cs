@@ -6,6 +6,7 @@ public enum DeviceStatus
     Offline,
     Unauthorized,
     Starting,
+    Stopping,
     Stopped,
 }
 
@@ -20,16 +21,18 @@ public enum DeviceConnection
 public sealed class AndroidDevice
 {
     public AndroidDevice(
-        string id, string name, string? androidVersion, DeviceConnection connection, DeviceStatus status)
+        string id, string name, string? androidVersion, DeviceConnection connection, DeviceStatus status,
+        string? serial)
     {
         Id = id;
         Name = name;
         AndroidVersion = androidVersion;
         Connection = connection;
         Status = status;
+        Serial = serial;
     }
 
-    /// <summary>The adb serial, or "avd:" plus the name for a stopped emulator.</summary>
+    /// <summary>Stays the same while an emulator starts and stops: "avd:" plus its name. Otherwise the adb serial.</summary>
     public string Id { get; }
 
     public string Name { get; }
@@ -39,4 +42,7 @@ public sealed class AndroidDevice
     public DeviceConnection Connection { get; }
 
     public DeviceStatus Status { get; }
+
+    /// <summary>Null when adb doesn't see the device, as for a stopped emulator.</summary>
+    public string? Serial { get; }
 }

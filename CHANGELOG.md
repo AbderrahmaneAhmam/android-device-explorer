@@ -4,7 +4,11 @@ Notable changes to this project. Versions follow [Semantic Versioning](https://s
 
 ## Unreleased
 
-## 0.1.2 - 2026-12-28
+## 0.2.0 - 2026-12-29
+
+### Added
+
+- Start and stop emulators from the device list
 
 ### Fixed
 

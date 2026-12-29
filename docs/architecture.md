@@ -16,6 +16,8 @@ flowchart LR
     F --> C
     P --> C
     C -->|local socket, port 5037| S[adb server]
+    D --> E[EmulatorConsole]
+    E -->|local socket, from port 5554| Phones
     S --> Phones[Phones and emulators]
 ```
 
@@ -27,6 +29,9 @@ the classic Visual Studio SDK offers. One package supports Visual Studio 2022 an
 **Talk to the `adb` server directly.** The extension uses the same server as Visual Studio, over its local socket. It starts
 one only if none is running and never stops it, so debugging sessions aren't interrupted. Pairing codes also stay out of
 the process list.
+
+**Emulators: started as a program, stopped through their console.** `emulator.exe` runs on its own, and its output gives the
+reason when it can't start. Its local console gives the emulator's name before Android answers, and closes it cleanly.
 
 **Available only for Android projects.** A UI context rule lets Visual Studio show or hide the command without loading the
 extension. `AndroidProjectWatcher` then checks exactly, because the rule also accepts a MAUI project without an Android target.
