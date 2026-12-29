@@ -1,5 +1,7 @@
 See your Android phones and emulators in Visual Studio, and manage their files without leaving it.
 
+![Pairing a phone with a QR code, browsing its files, the right-click menu, and pairing with a PIN](https://raw.githubusercontent.com/AbderrahmaneAhmam/android-device-explorer/main/docs/images/demo.gif)
+
 ## Features
 
 - **Devices:** a live list of phones and emulators, with their Android version, connection and status.
