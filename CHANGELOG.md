@@ -4,6 +4,12 @@ Notable changes to this project. Versions follow [Semantic Versioning](https://s
 
 ## Unreleased
 
+## 0.2.1 - 2026-12-29
+
+### Changed
+
+- Clearer documentation, with a demo animation
+
 ## 0.2.0 - 2026-12-29
 
 ### Added
@@ -29,4 +35,3 @@ First public version.
 - Right-click menu on files and folders
 - Wi-Fi pairing by QR code or PIN, and network search
 - Button on Visual Studio's Android toolbar
-- English and French

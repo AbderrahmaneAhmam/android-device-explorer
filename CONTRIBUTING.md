@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping. You don't need to write code: clear bug reports and translations are just as useful.
+Thank you for helping. You don't need to write code: clear bug reports are just as useful.
 
 ## Report a bug or suggest an idea
 

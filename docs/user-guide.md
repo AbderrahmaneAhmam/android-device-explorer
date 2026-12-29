@@ -62,7 +62,5 @@ Opened files go to a temporary folder that is deleted when Visual Studio closes.
 
 ## Settings
 
-**Tools > Options > Device Explorer for Android** has two settings. Restart Visual Studio after changing them.
-
-- **Language:** Visual Studio's language by default
-- **Android SDK folder:** needed only if the SDK isn't found by itself
+If the Android SDK isn't found by itself, set its folder in **Tools > Options > Device Explorer for Android**,
+then restart Visual Studio.
