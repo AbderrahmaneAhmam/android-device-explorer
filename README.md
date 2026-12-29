@@ -8,6 +8,8 @@ A Visual Studio extension.
 See your Android phones and emulators in Visual Studio, and manage their files without leaving it.
 For .NET MAUI and .NET for Android developers, in Visual Studio 2022 (17.14 or later) and Visual Studio 2026.
 
+![Pairing a phone with a QR code, browsing its files, the right-click menu, and pairing with a PIN](docs/images/demo.gif)
+
 > **Early version.** Try rename, delete and add on files you can afford to lose.
 
 ## Features
