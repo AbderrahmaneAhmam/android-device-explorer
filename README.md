@@ -21,7 +21,6 @@ For .NET MAUI and .NET for Android developers, in Visual Studio 2022 (17.14 or l
 | Browse shared storage and the private files of Debug apps | Available |
 | Copy to the PC, add, rename and delete files | Available |
 | Wi-Fi pairing by QR code or PIN, and network search | Available |
-| English and French | Available |
 | Edit a device file and send it back | Planned |
 
 The extension appears only when the solution has a .NET for Android project, or a .NET MAUI project that targets Android.
@@ -41,13 +40,12 @@ The [user guide](docs/user-guide.md) explains the rest.
 - [Troubleshooting](docs/troubleshooting.md): common problems and where the log is
 - [Development guide](docs/development.md): build, test and debug
 - [Architecture](docs/architecture.md): how the code is organized, and why
-- [Adding a language](docs/adding-a-language.md)
 - [Releasing](docs/releasing.md): versions, GitHub releases and the Marketplace
 - [Changelog](CHANGELOG.md)
 
 ## Contribute
 
-Bug reports, translations and code are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+Bug reports and code are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 
 ## License

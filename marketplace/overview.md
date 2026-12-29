@@ -8,7 +8,6 @@ See your Android phones and emulators in Visual Studio, and manage their files w
 - **Emulators:** start and stop them from the list.
 - **Files:** browse shared storage and the private files of your Debug apps. Copy files and folders to the PC, add, rename and delete.
 - **Wi-Fi pairing:** pair a phone with a QR code or a PIN, or connect to a paired phone found on the network.
-- **Languages:** English and French. The window follows Visual Studio's language.
 
 The extension appears only when your solution has a .NET for Android project, or a .NET MAUI project that targets Android.
 
