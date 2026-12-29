@@ -25,7 +25,7 @@ namespace AndroidDeviceExplorer.Vsix;
 /// from the UI context rule below.
 /// </summary>
 [PackageRegistration(UseManagedResourcesOnly = true, AllowsBackgroundLoading = true)]
-[InstalledProductRegistration("#110", "#112", "0.1.2")]
+[InstalledProductRegistration("#110", "#112", "0.2.0")]
 [Guid(PackageIds.Package)]
 [ProvideMenuResource("Menus.ctmenu", 1)]
 [ProvideToolWindow(typeof(DeviceExplorerWindow), Style = VsDockStyle.Tabbed, Window = ToolWindowGuids.SolutionExplorer)]
@@ -64,12 +64,12 @@ public sealed class AndroidDeviceExplorerPackage : AsyncPackage
         var port = AdbClient.GetConfiguredPort(Environment.GetEnvironmentVariable("ANDROID_ADB_SERVER_PORT"));
         var log = new OutputLog(this);
         var adb = new AdbClient(port);
-        _devices = new DeviceService(adb, sdk, new ProcessRunner(), log.Write);
+        _devices = new DeviceService(adb, sdk, new ProcessRunner(), new EmulatorConsole(), log.Write);
         _openedFilesFolder = Path.Combine(
             Path.GetTempPath(), "AndroidDeviceExplorer", Process.GetCurrentProcess().Id.ToString(CultureInfo.InvariantCulture));
         var user = new VisualStudioInteraction(this, texts, () => new PairingViewModel(new PairingService(adb), texts, log.Write));
         var files = new FileExplorerViewModel(adb, texts, user, RunOnUiThread, log.Write, _openedFilesFolder);
-        _viewModel = new DeviceListViewModel(_devices, files, user, texts, RunOnUiThread);
+        _viewModel = new DeviceListViewModel(_devices, files, user, texts, RunOnUiThread, log.Write);
 
         if (await GetServiceAsync(typeof(IMenuCommandService)) is OleMenuCommandService commands)
         {

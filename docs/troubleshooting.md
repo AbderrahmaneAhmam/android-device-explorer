@@ -20,6 +20,15 @@ Install **Android SDK Platform Tools** from **Tools > Android > Android SDK Mana
 - **Wi-Fi:** turn on Wireless debugging. Android turns it off when the phone changes network.
 - In a terminal, `adb devices` should list the phone. If it doesn't, the problem is between `adb` and the phone.
 
+## An emulator doesn't start
+
+The message above the list shows the reason given by the emulator, in English. The most common ones are:
+
+- **Not enough space:** the emulator needs several gigabytes free on the drive that holds it.
+- **Running multiple emulators with the same AVD:** it is already running, or still closing. Wait a moment and try again.
+
+If there is no reason, start it from **Tools > Android > Android Device Manager** to compare.
+
 ## Pairing finds no phone
 
 - The phone and the PC must be on the same network. Guest and company networks often block discovery between devices.

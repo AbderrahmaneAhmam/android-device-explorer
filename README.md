@@ -15,12 +15,12 @@ For .NET MAUI and .NET for Android developers, in Visual Studio 2022 (17.14 or l
 | Feature | Status |
 | --- | --- |
 | Live list of phones and emulators | Available |
+| Start and stop emulators | Available |
 | Browse shared storage and the private files of Debug apps | Available |
 | Copy to the PC, add, rename and delete files | Available |
 | Wi-Fi pairing by QR code or PIN, and network search | Available |
 | English and French | Available |
 | Edit a device file and send it back | Planned |
-| Start and stop emulators | Planned |
 
 The extension appears only when the solution has a .NET for Android project, or a .NET MAUI project that targets Android.
 

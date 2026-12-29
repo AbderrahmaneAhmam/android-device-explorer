@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using AndroidDeviceExplorer.Core.Adb;
 using AndroidDeviceExplorer.Core.Devices;
 using AndroidDeviceExplorer.Core.Localization;
@@ -16,6 +17,7 @@ public sealed class DeviceListViewModel : ObservableObject
     private bool _hasList;
     private AdbError? _error;
     private string? _notice;
+    private string? _failure;
     private DeviceViewModel? _selected;
 
     /// <param name="service">The live device list.</param>
@@ -23,8 +25,10 @@ public sealed class DeviceListViewModel : ObservableObject
     /// <param name="user">Dialogs.</param>
     /// <param name="texts">The language of the window.</param>
     /// <param name="runOnUiThread">Queues an action on the UI thread, in order.</param>
+    /// <param name="log">Receives details that aren't shown to the user.</param>
     public DeviceListViewModel(
-        IDeviceService service, FileExplorerViewModel files, IUserInteraction user, TextProvider texts, Action<Action> runOnUiThread)
+        IDeviceService service, FileExplorerViewModel files, IUserInteraction user, TextProvider texts, Action<Action> runOnUiThread,
+        Action<string> log)
     {
         _service = service;
         Files = files;
@@ -39,16 +43,43 @@ public sealed class DeviceListViewModel : ObservableObject
             _ =>
             {
                 user.ShowPairing();
-                return System.Threading.Tasks.Task.CompletedTask;
+                return Task.CompletedTask;
             },
             _ => _isActive,
             _ => { });
+        StartCommand = CreateEmulatorCommand(service.StartEmulatorAsync, row => row.CanStart, "Error_EmulatorStart");
+        StopCommand = CreateEmulatorCommand(service.StopEmulatorAsync, row => row.CanStop, "Error_EmulatorStop");
         UpdateNotice();
+
+        UiCommand CreateEmulatorCommand(Func<string, Task> action, Func<DeviceViewModel, bool> isAllowed, string errorKey) => new(
+            row =>
+            {
+                if (row is not DeviceViewModel device || !isAllowed(device))
+                {
+                    return Task.CompletedTask;
+                }
+
+                ShowFailure(null);
+                return action(device.Id);
+            },
+            _ => true, // WPF doesn't ask again when the row changes, so the button is hidden instead
+            e =>
+            {
+                log($"{e.GetType().Name}: {e.Message}");
+                ShowFailure(e is EmulatorException { Reason: { } reason }
+                    ? texts.Format("Error_EmulatorStartReason", reason)
+                    : texts[errorKey]);
+            });
     }
 
     public FileExplorerViewModel Files { get; }
 
     public UiCommand PairCommand { get; }
+
+    /// <summary>Starts the emulator given as parameter. Its row shows the button only when that makes sense.</summary>
+    public UiCommand StartCommand { get; }
+
+    public UiCommand StopCommand { get; }
 
     public DeviceViewModel? SelectedDevice
     {
@@ -88,6 +119,7 @@ public sealed class DeviceListViewModel : ObservableObject
             SelectedDevice = null;
             _hasList = false;
             _error = null;
+            _failure = null;
         }
 
         UpdateNotice();
@@ -137,7 +169,13 @@ public sealed class DeviceListViewModel : ObservableObject
     }
 
     private void UpdateFiles() =>
-        Files.SetDevice(_selected is { Status: DeviceStatus.Online } device ? device.Id : null);
+        Files.SetDevice(_selected is { Status: DeviceStatus.Online } device ? device.Serial : null);
+
+    private void ShowFailure(string? message)
+    {
+        _failure = message;
+        UpdateNotice();
+    }
 
     private void UpdateNotice()
     {
@@ -147,6 +185,6 @@ public sealed class DeviceListViewModel : ObservableObject
             : !_hasList ? "Notice_Searching"
             : Devices.Count == 0 ? "Notice_NoDevices"
             : null;
-        Notice = key is null ? null : Texts[key];
+        Notice = key is null ? _failure : Texts[key];
     }
 }
